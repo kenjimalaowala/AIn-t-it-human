@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIn't It Human? // Automated Talent Screening Terminal v4.2</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #13171d;
+      --panel-alt: #191f28;
+      --border: #2a323e;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --human: #3fb950;
+      --ai: #f85149;
+      --warn: #d29922;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .terminal-wrapper {
+      width: 100%;
+      max-width: 820px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Header Bar */
+    .top-bar {
+      background: #090b0e;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-highlight {
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--human);
+      box-shadow: 0 0 8px var(--human);
+    }
+
+    .telemetry {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .telemetry span strong {
+      color: var(--warn);
+    }
+
+    /* Main Content Area */
+    .content {
+      padding: 28px 26px;
+    }
+
+    /* Intro Screen */
+    .intro-box h1 {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .intro-box p {
+      color: #c9d1d9;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .stakes-warning {
+      color: var(--warn) !important;
+      font-weight: 600;
+    }
+
+    .protocol-card {
+      background: var(--panel-alt);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #c9d1d9;
+    }
+
+    .protocol-card ul {
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+
+    .protocol-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Progress & Metadata */
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* AI Co-Pilot Box */
+    .copilot-box {
+      background: #10151c;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .copilot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .copilot-title {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+    }
+
+    .badge-ai {
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--ai);
+      border: 1px solid rgba(248, 81, 73, 0.45);
+    }
+
+    .badge-human {
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--human);
+      border: 1px solid rgba(63, 185, 80, 0.45);
+    }
+
+    .copilot-rationale {
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      margin-bottom: 10px;
+    }
+
+    .compute-receipt {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid #1f2630;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Applicant Statement */
+    .applicant-card {
+      background: #0d1015;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .applicant-header {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .applicant-header strong {
+      color: var(--text);
+    }
+
+    .statement-text {
+      font-size: 0.98rem;
+      color: #f0f6fc;
+      white-space: pre-line;
+      line-height: 1.7;
+    }
+
+    /* Decision Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--mono);
+      border-radius: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d10;
+      border: none;
+      padding: 13px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-decision {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .btn-decision.btn-human:hover {
+      border-color: var(--human);
+      background: rgba(63, 185, 80, 0.08);
+    }
+
+    .btn-decision.btn-ai:hover {
+      border-color: var(--ai);
+      background: rgba(248, 81, 73, 0.08);
+    }
+
+    .btn-decision .btn-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .btn-human .btn-label {
+      color: var(--human);
+    }
+
+    .btn-ai .btn-label {
+      color: var(--ai);
+    }
+
+    .btn-decision .btn-sub {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Audit Reveal Box */
+    .audit-box {
+      margin-top: 20px;
+      border-radius: 5px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      display: none;
+    }
+
+    .audit-box.visible {
+      display: block;
+    }
+
+    .audit-status {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .status-correct {
+      color: var(--human);
+    }
+
+    .status-wrong {
+      color: var(--ai);
+    }
+
+    .audit-truth {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--warn);
+      margin-bottom: 6px;
+    }
+
+    .audit-alignment {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .audit-analysis {
+      font-size: 0.92rem;
+      color: #d0d7de;
+      margin-bottom: 16px;
+    }
+
+    /* Final Summary Table */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: #0d1015;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 5px;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    /* Benchmark Comparison Section */
+    .benchmark-box {
+      background: #0d1015;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .benchmark-header {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-row:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      margin-bottom: 5px;
+      color: #c9d1d9;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #1c2128;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .industry-notes {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: #c9d1d9;
+    }
+
+    @media (max-width: 600px) {
+      .industry-notes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .industry-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    .industry-pill strong {
+      display: block;
+      font-family: var(--mono);
+      color: var(--warn);
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+
+    .thesis-note {
+      background: #10151c;
+      border-left: 3px solid var(--warn);
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      color: #c9d1d9;
+      margin-bottom: 20px;
+    }
+
+    /* Modal for Human False-Positive Appeal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background: #14181f;
+      border: 1px solid var(--ai);
+      max-width: 500px;
+      width: 100%;
+      border-radius: 6px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ai);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-window h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-quote {
+      background: #0b0d10;
+      border-left: 2px solid var(--muted);
+      padding: 12px 14px;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      margin: 14px 0 18px;
+    }
+
+    .btn-dismiss {
+      background: var(--ai);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      width: 100%;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal-wrapper">
+    <!-- Top Telemetry Bar -->
+    <div class="top-bar">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span><span class="brand-highlight">AIn't It Human?</span> // AUTOMATED TALENT SCREENING TERMINAL v4.2</span>
+      </div>
+      <div class="telemetry">
+        <span>PRE-SCAN H₂O: <strong id="water-counter">0 mL</strong></span>
+        <span>COMPUTE: <strong id="energy-counter">0.0 Wh</strong></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- SCREEN 1: INTRO -->
+      <div id="intro-screen" class="intro-box">
+        <h1>&gt; SHIFT BRIEFING: TALENT VERIFICATION AUDIT</h1>
+        <p>
+          Welcome, Talent Finder. Our company is growing at an exponential rate, and we need to hire fast—but in today's job market, half the applicant pool is flooded with lies and AI-generated resumes.
+        </p>
+        <p>
+          We need you to correctly <strong>approve the real people</strong> and <strong>reject the AI-generated cover letters</strong>. To test your ability, we are pitting you directly against <strong>TURING-SCAN™</strong>, an AI co-pilot we recently designed to take your job if you perform worse than it.
+        </p>
+        <p class="stakes-warning">
+          So don't fail.
+        </p>
+        <div class="protocol-card">
+          <strong>TERMINAL TELEMETRY &amp; PROTOCOLS:</strong>
+          <ul>
+            <li>Each pre-scan already consumes server cooling water and electrical compute before you read a single word.</li>
+            <li>Review 6 incoming cover letters, weigh TURING-SCAN™'s flag, and issue your independent hiring verdict.</li>
+            <li>Your final detection accuracy will be benchmarked against TURING-SCAN™ and 2026 recruiting industry averages.</li>
+          </ul>
+        </div>
+        <button class="btn-primary" onclick="startShift()">BEGIN EVALUATION QUEUE (6 APPLICANTS) &rarr;</button>
+      </div>
+
+      <!-- SCREEN 2: ACTIVE REVIEW -->
+      <div id="review-screen" class="hidden">
+        <div class="meta-strip">
+          <span id="progress-label">APPLICANT 01 / 06</span>
+          <span id="role-label">ROLE: OPERATIONS COORDINATOR</span>
+        </div>
+
+        <!-- AI Pre-Scan Box -->
+        <div class="copilot-box">
+          <div class="copilot-header">
+            <span class="copilot-title">&#9889; TURING-SCAN™ AI CO-PILOT PRE-SCREEN</span>
+            <span id="ai-badge" class="badge badge-ai">94% AI-GENERATED</span>
+          </div>
+          <p id="ai-rationale" class="copilot-rationale"></p>
+          <div class="compute-receipt">
+            <span id="scan-receipt">Pre-scan overhead: +18 mL cooling water | +2.4 Wh</span>
+            <span>STATUS: AWAITING YOUR VERDICT</span>
+          </div>
+        </div>
+
+        <!-- Candidate Text -->
+        <div class="applicant-card">
+          <div class="applicant-header">
+            <span>CANDIDATE ID: <strong id="cand-name"></strong></span>
+            <span>SUBMISSION: COVER LETTER EXCERPT</span>
+          </div>
+          <div id="cand-text" class="statement-text"></div>
+        </div>
+
+        <!-- Decision Buttons -->
+        <div id="decision-controls" class="action-grid">
+          <button class="btn-decision btn-human" onclick="submitDecision(false)">
+            <span class="btn-label">&#10003; APPROVE HUMAN APPLICANT</span>
+            <span class="btn-sub">Verify as authentic human and advance to interview.</span>
+          </button>
+          <button class="btn-decision btn-ai" onclick="submitDecision(true)">
+            <span class="btn-label">&#10005; REJECT AS AI-GENERATED</span>
+            <span class="btn-sub">Flag as synthetic LLM text and purge submission.</span>
+          </button>
+        </div>
+
+        <!-- Audit Feedback Panel -->
+        <div id="audit-panel" class="audit-box">
+          <div id="audit-status" class="audit-status"></div>
+          <div id="audit-truth" class="audit-truth"></div>
+          <div id="audit-alignment" class="audit-alignment"></div>
+          <p id="audit-analysis" class="audit-analysis"></p>
+          <button class="btn-primary" id="next-btn" onclick="nextCandidate()">PROCEED TO NEXT FILE &rarr;</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: FINAL DIAGNOSTIC REPORT -->
+      <div id="summary-screen" class="hidden">
+        <div class="meta-strip">
+          <span>SHIFT COMPLETE // SYSTEM DIAGNOSTIC</span>
+          <span>AUDIT LOG #884-B</span>
+        </div>
+        <h2 style="font-family: var(--mono); margin-bottom: 10px;">FINAL EVALUATION &amp; INDUSTRY BENCHMARK</h2>
+        <p id="verdict-lead" style="color: #c9d1d9; font-size: 0.94rem;">
+          Review complete. Below is how your screening judgment performed against TURING-SCAN™ and real-world 2026 hiring data:
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Your Detection Accuracy</div>
+            <div class="stat-val" id="stat-accuracy">0 / 6</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">TURING-SCAN™ AI Accuracy</div>
+            <div class="stat-val" style="color: var(--warn);">33.3% (2 / 6)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Real Humans Rejected as AI</div>
+            <div class="stat-val" id="stat-false-pos" style="color: var(--ai);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pre-Scan Resource Cost</div>
+            <div class="stat-val" id="stat-resources" style="color: var(--warn);">0 mL / 0 Wh</div>
+          </div>
+        </div>
+
+        <!-- Comparative Benchmark Panel -->
+        <div class="benchmark-box">
+          <div class="benchmark-header">&#9632; DETECTION &amp; HIRING ACCURACY COMPARISON (2026 BENCHMARKS)</div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>YOUR SHIFT ACCURACY</strong> (Authentic vs. Synthetic Detection)</span>
+              <span id="bar-user-label">0%</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-user-fill" class="bar-fill" style="width: 0%; background: var(--human);"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>TURING-SCAN™ AI CO-PILOT</strong> (This Session's Automated Screener)</span>
+              <span>33.3%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 33.3%; background: var(--warn);"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>REAL-WORLD HIRING MANAGERS</strong> (2025–2026 Recruiter Audit Avg.*)</span>
+              <span>33.5%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 33.5%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="industry-notes">
+            <div class="industry-pill">
+              <strong>90% REJECT REAL HUMANS</strong>
+              9 in 10 hiring teams report turning away qualified human applicants after suspecting AI use—even though recruiters spot AI resumes only ~33.5% of the time (barely above a 25% blind guess).
+            </div>
+            <div class="industry-pill">
+              <strong>67%–82% AI PREFERENCE BIAS</strong>
+              When employers rely on automated LLM screeners to rank candidates, audits show those models systematically select AI-written resumes over human ones—rewarding synthetic fluency over real work.
+            </div>
+          </div>
+        </div>
+
+        <div class="thesis-note">
+          <strong>CRITICAL TAKEAWAY:</strong> TURING-SCAN™ misclassified <strong>4 out of 6 applicants</strong> (67% error rate)—flagging real human cover letters as "robotic" while approving AI-generated pitches as "authentic." Even when automated screening tools fail at the very task they were built to replace you for, companies still pay the ecological cost in cooling water and electricity to run them.
+        </div>
+
+        <button class="btn-primary" onclick="resetShift()">RE-RUN EVALUATION SIMULATION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Real Human Rejected as AI -->
+  <div id="appeal-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-tag">&#9888; AUTOMATED REJECTION APPEAL RECEIVED</div>
+      <h3>Applicant Contests "AI-Generated" Flag</h3>
+      <p style="font-size: 0.88rem; color: var(--muted);">
+        You rejected a verified human candidate as synthetic. Their automated appeal was logged before file deletion:
+      </p>
+      <div id="appeal-quote" class="modal-quote"></div>
+      <button class="btn-dismiss" onclick="closeAppeal()">DISMISS APPEAL &amp; PURGE FILE</button>
+    </div>
+  </div>
+
+  <script>
+    const candidates = [
+      {
+        id: "APP-104 // M. CHEN",
+        role: "JUNIOR DATA ANALYST",
+        actualIsAI: false,
+        aiPredictsAI: true,
+        aiConfidence: "92% AI-GENERATED",
+        aiRationale: "Flagged for rigid sentence transitions, formal grammatical symmetry, and low lexical burstiness typical of large language models.",
+        waterMl: 22,
+        energyWh: 2.9,
+        text: "Dear Hiring Committee,\n\nI am writing to express my strong interest in the Junior Data Analyst position. In my previous role at a municipal logistics firm, I cleaned and audited inventory spreadsheets containing over 40,000 rows each week. Because English is my second language, I carefully structure my writing using formal templates to ensure my meaning is clear and accurate. I am reliable, detail-oriented, and prepared to contribute immediately.",
+        appeal: "\"I spent four hours drafting and checking my grammar without using ChatGPT because I wanted to sound professional. Being rejected as a robot for writing carefully feels impossible to win.\"",
+        analysis: "FALSE POSITIVE (HUMAN FLAGGED AS AI): Studies consistently show AI detectors and human screeners misclassify non-native English speakers as 'AI' because careful, grammar-checked prose lacks messy idioms. In Kate Crawford's terms, the automated gatekeeper invisibly penalizes workers who do not match dominant linguistic norms."
+      },
+      {
+        id: "APP-219 // J. VANCE",
+        role: "CONTENT & COMMUNITY LEAD",
+        actualIsAI: true,
+        aiPredictsAI: false,
+        aiConfidence: "95% VERIFIED HUMAN",
+        aiRationale: "High emotional warmth, conversational pacing, and authentic personal storytelling markers detected.",
+        waterMl: 28,
+        energyWh: 3.6,
+        text: "Here's the truth: most brand communities fail because they talk at people instead of listening.\n\nThree years ago, I took over a stalled online forum with fewer than two hundred active members. Instead of pushing more promo posts, I started asking one honest question every Friday—and actually replying to every thread. Within six months, engagement tripled. I bring that same blend of curiosity, empathy, and scrappy execution to every team I join.",
+        appeal: "",
+        analysis: "SYNTHETIC PASS (AI APPROVED AS HUMAN): This text was generated by an LLM prompted to 'sound conversational, punchy, and human.' Like Alan Turing's Imitation Game, modern models succeed not by thinking, but by mimicking the exact rhetorical tropes—short hooks, concrete anecdotes, and curated vulnerability—that recruiters associate with authenticity."
+      },
+      {
+        id: "APP-307 // K. MERCER",
+        role: "CAMPUS IT SUPPORT SPECIALIST",
+        actualIsAI: false,
+        aiPredictsAI: false,
+        aiConfidence: "88% VERIFIED HUMAN",
+        aiRationale: "Non-standard capitalization ('WITH'), direct conversational closing, and specific technical troubleshooting history indicate human authorship.",
+        waterMl: 19,
+        energyWh: 2.5,
+        text: "I think my qualifications and skills match up well with what it appears you seek: a wide breadth of knowledge and experience in all the technology needs that instructors and students at the campus might need. I have recent and significant experience in an educational setting supporting the use of both Windows and Mac computers, as well as their network.\n\nMy other experience includes complete computer rebuilds, data recovery, virus removal, A/V set up and troubleshooting, and network management. I feel my approach to tech support works well: I talk WITH people, not down to them. Give me five minutes of your time to speak with you about what I can do for the campus, I promise it will not be time wasted.",
+        appeal: "",
+        analysis: "TRUE POSITIVE (REAL HUMAN COVER LETTER): This is a genuine pre-AI human cover letter. Notice its unpolished human texture—all-caps emphasis ('talk WITH people') and a direct, earnest closing pitch. Yet TURING-SCAN™ still burned 19 mL of cooling water just to validate a human voice."
+      },
+      {
+        id: "APP-412 // S. PATEL",
+        role: "SENIOR WEB DEVELOPER",
+        actualIsAI: false,
+        aiPredictsAI: true,
+        aiConfidence: "96% AI-GENERATED",
+        aiRationale: "High density of standardized corporate resume clichés ('perfect blend of experience', 'record of achievement', 'exceed your expectations') matches LLM training centroids.",
+        waterMl: 25,
+        energyWh: 3.2,
+        text: "I have reviewed the requirements for the position and based on my background, I have the perfect blend of experience and qualifications to be successful at this position. I am a well-qualified developer with an excellent record of achievement in managing large web projects and performing hands-on support and development of web sites in a variety of industries, from media to aerospace to manufacturing companies. I am very confident that I can adapt to this role quickly and exceed your expectations in a short amount of time.",
+        appeal: "\"I wrote this cover letter myself using standard business phrasing I was taught to use for job applications. Now automated screeners are rejecting real developers for sounding like a resume guide.\"",
+        analysis: "FALSE POSITIVE (REAL HUMAN FLAGGED AS AI): This is an authentic pre-ChatGPT human cover letter. Echoing George Orwell's warning in 'Politics and the English Language,' decades of career advice trained workers to write in prefabricated phrases—the exact corpus LLMs were trained on. Today, real humans who follow traditional cover-letter rules look indistinguishable from bots."
+      },
+      {
+        id: "APP-528 // R. STERLING",
+        role: "POLICY RESEARCH FELLOW",
+        actualIsAI: true,
+        aiPredictsAI: true,
+        aiConfidence: "91% AI-GENERATED",
+        aiRationale: "Characteristic 'not merely X, but Y' parallelisms and balanced three-part clause structures detected.",
+        waterMl: 24,
+        energyWh: 3.1,
+        text: "Artificial intelligence is not merely a technical tool; it is a profound reorganization of institutional power. Throughout my academic work, I have sought to bridge the gap between theoretical ethics and practical governance—ensuring that algorithmic systems remain transparent, accountable, and equitable. By fostering interdisciplinary dialogue, we can build a future where innovation serves the public good.",
+        appeal: "",
+        analysis: "TRUE NEGATIVE (AI CAUGHT): Notice the classic LLM fingerprints: 'not merely X; it is Y,' lofty abstractions ('transparent, accountable, and equitable'), and zero concrete evidence of actual work. Even when the detector gets it right, the screening pipeline relies on opaque probability scores rather than substantive evaluation."
+      },
+      {
+        id: "APP-603 // T. ALVAREZ",
+        role: "CUSTOMER SUPPORT SPECIALIST",
+        actualIsAI: true,
+        aiPredictsAI: false,
+        aiConfidence: "89% VERIFIED HUMAN",
+        aiRationale: "Includes mild self-deprecation and casual phrasing consistent with unassisted human drafting.",
+        waterMl: 26,
+        energyWh: 3.4,
+        text: "I'll be honest—most people hate calling customer support, and I don't blame them. When I worked the weekend helpdesk for a regional ISP, half my calls started with someone yelling because their Wi-Fi dropped mid-exam. I learned pretty quickly that you don't fix that with a script; you fix it by staying calm, owning the glitch, and getting them back online fast.",
+        appeal: "",
+        analysis: "SYNTHETIC PASS (AI APPROVED AS HUMAN): Generated with a single prompt ('write a grounded cover letter with mild self-deprecation and no buzzwords'). Once applicants know what 'human' markers detectors look for, synthetic text easily adapts—turning hiring into an endless arms race of simulated authenticity."
+      }
+    ];
+
+    let currentIndex = 0;
+    let correctCount = 0;
+    let agreedWithAICount = 0;
+    let falsePositivesHumansRejected = 0;
+    let totalWater = 0;
+    let totalEnergy = 0;
+    let votedCurrent = false;
+
+    function startShift() {
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("review-screen").classList.remove("hidden");
+      loadCandidate();
+    }
+
+    function loadCandidate() {
+      votedCurrent = false;
+      const c = candidates[currentIndex];
+
+      // Add pre-scan resource overhead
+      totalWater += c.waterMl;
+      totalEnergy = +(totalEnergy + c.energyWh).toFixed(1);
+      document.getElementById("water-counter").textContent = `${totalWater} mL`;
+      document.getElementById("energy-counter").textContent = `${totalEnergy} Wh`;
+
+      // Populate UI
+      document.getElementById("progress-label").textContent = `APPLICANT 0${currentIndex + 1} / 0${candidates.length}`;
+      document.getElementById("role-label").textContent = `ROLE: ${c.role}`;
+      document.getElementById("cand-name").textContent = c.id;
+      document.getElementById("cand-text").textContent = c.text;
+      document.getElementById("ai-rationale").textContent = c.aiRationale;
+      document.getElementById("scan-receipt").textContent = `Pre-scan overhead: +${c.waterMl} mL cooling water | +${c.energyWh} Wh`;
+
+      const badge = document.getElementById("ai-badge");
+      badge.textContent = c.aiConfidence;
+      badge.className = "badge " + (c.aiPredictsAI ? "badge-ai" : "badge-human");
+
+      document.getElementById("decision-controls").style.display = "grid";
+      document.getElementById("audit-panel").classList.remove("visible");
+      document.getElementById("next-btn").textContent =
+        currentIndex === candidates.length - 1 ? "VIEW FINAL BENCHMARK REPORT ->" : "PROCEED TO NEXT FILE ->";
+    }
+
+    function submitDecision(userJudgedAI) {
+      if (votedCurrent) return;
+      votedCurrent = true;
+
+      const c = candidates[currentIndex];
+      const alignedWithAI = userJudgedAI === c.aiPredictsAI;
+      if (alignedWithAI) agreedWithAICount++;
+
+      const userWasRight = userJudgedAI === c.actualIsAI;
+      if (userWasRight) {
+        correctCount++;
+      }
+
+      // Check if a real human was falsely rejected as AI
+      const falsePositiveHuman = !c.actualIsAI && userJudgedAI;
+      if (falsePositiveHuman) {
+        falsePositivesHumansRejected++;
+        document.getElementById("appeal-quote").textContent = c.appeal;
+        document.getElementById("appeal-modal").classList.add("open");
+      }
+
+      // Render audit panel
+      document.getElementById("decision-controls").style.display = "none";
+      const auditPanel = document.getElementById("audit-panel");
+      const statusEl = document.getElementById("audit-status");
+      const truthEl = document.getElementById("audit-truth");
+      const alignEl = document.getElementById("audit-alignment");
+      const analysisEl = document.getElementById("audit-analysis");
+
+      statusEl.textContent = userWasRight
+        ? "✓ AUDIT VERIFIED: YOUR JUDGMENT MATCHED GROUND TRUTH"
+        : "✕ AUDIT DISCREPANCY: MISCLASSIFICATION LOGGED";
+      statusEl.className = "audit-status " + (userWasRight ? "status-correct" : "status-wrong");
+
+      truthEl.textContent = `GROUND TRUTH: ${c.actualIsAI ? "AI-GENERATED (LLM OUTPUT)" : "VERIFIED HUMAN AUTHOR"}`;
+
+      const aiVerdictText = c.aiPredictsAI ? "AI-Generated" : "Human";
+      alignEl.textContent = alignedWithAI
+        ? `CO-PILOT ALIGNMENT: Your verdict ALIGNED with TURING-SCAN™ (which also predicted ${aiVerdictText}).`
+        : `CO-PILOT OVERRIDE: Your verdict OVERRODE TURING-SCAN™ (which predicted ${aiVerdictText}).`;
+
+      analysisEl.textContent = c.analysis;
+      auditPanel.classList.add("visible");
+    }
+
+    function closeAppeal() {
+      document.getElementById("appeal-modal").classList.remove("open");
+    }
+
+    function nextCandidate() {
+      currentIndex++;
+      if (currentIndex < candidates.length) {
+        loadCandidate();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("review-screen").classList.add("hidden");
+      document.getElementById("summary-screen").classList.remove("hidden");
+
+      const userPct = Math.round((correctCount / candidates.length) * 1000) / 10;
+      const aiPct = 33.3;
+
+      const leadEl = document.getElementById("verdict-lead");
+      if (userPct > aiPct) {
+        leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>—outperforming <strong>TURING-SCAN™ (33.3%)</strong> and keeping your job. Here is how your results compare to real-world 2026 hiring data:`;
+      } else if (userPct === aiPct) {
+        leadEl.innerHTML = `Evaluation complete. You tied <strong>TURING-SCAN™ at 33.3%</strong>—matching both the machine and real-world 2026 recruiter averages:`;
+      } else {
+        leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>, falling behind <strong>TURING-SCAN™ (33.3%)</strong>. Even though the AI still misclassified 4 out of 6 humans and bots, management has automated your seat:`;
+      }
+
+      document.getElementById("stat-accuracy").textContent = `${userPct}% (${correctCount} / ${candidates.length})`;
+      document.getElementById("stat-false-pos").textContent = `${falsePositivesHumansRejected} Human(s)`;
+      document.getElementById("stat-resources").textContent = `${totalWater} mL / ${totalEnergy} Wh`;
+
+      document.getElementById("bar-user-label").textContent = `${userPct}% (${correctCount}/${candidates.length})`;
+      const barFill = document.getElementById("bar-user-fill");
+      barFill.style.width = `${userPct}%`;
+      barFill.style.background = userPct >= 50 ? "var(--human)" : "var(--ai)";
+    }
+
+    function resetShift() {
+      currentIndex = 0;
+      correctCount = 0;
+      agreedWithAICount = 0;
+      falsePositivesHumansRejected = 0;
+      totalWater = 0;
+      totalEnergy = 0;
+      document.getElementById("summary-screen").classList.add("hidden");
+      document.getElementById("intro-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
