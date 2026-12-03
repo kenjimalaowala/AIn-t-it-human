@@ -636,8 +636,8 @@
 
     .retro-bar-track {
       width: 100%;
-      height: 18px;
-      background: #e0e0e0;
+      height: 16px;
+      background: #e4e4e4;
       border-top: 2px solid var(--win-shadow);
       border-left: 2px solid var(--win-shadow);
       border-right: 2px solid var(--win-light);
@@ -647,7 +647,6 @@
 
     .retro-bar-fill {
       height: 100%;
-      /* Segmented 90s progress block pattern */
       background-image: repeating-linear-gradient(
         90deg,
         currentColor 0px,
@@ -655,7 +654,7 @@
         transparent 10px,
         transparent 12px
       );
-      transition: width 0.5s ease;
+      transition: width 0.45s ease;
     }
 
     .industry-grid {
@@ -674,7 +673,7 @@
     }
 
     .industry-card {
-      background: #f5f5f0;
+      background: #f4f4f0;
       border: 1px solid #000000;
       padding: 10px 12px;
       font-size: 0.84rem;
@@ -683,17 +682,17 @@
     .industry-card strong {
       font-family: var(--pixel-font);
       font-size: 0.68rem;
-      color: #8b0000;
+      color: var(--ai-red);
       display: block;
       margin-bottom: 4px;
     }
 
     .takeaway-callout {
-      background: #ffffea;
+      background: #fffbe6;
       border: 2px solid #000000;
       padding: 12px 14px;
       font-size: 0.9rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     /* ==========================================================================
@@ -702,7 +701,7 @@
     .dialog-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -716,24 +715,24 @@
 
     .system-dialog {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       padding: 3px;
-      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.6);
+      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.7);
     }
 
     .dialog-titlebar {
-      background: #8b0000;
+      background: var(--ai-red);
       color: #ffffff;
       font-family: var(--pixel-font);
       font-size: 0.72rem;
-      padding: 4px 8px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .dialog-body {
-      padding: 18px;
+      padding: 16px 18px;
       background: var(--win-silver);
     }
 
@@ -745,12 +744,12 @@
     }
 
     .warning-icon {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       background: #ffcc00;
       border: 2px solid #000000;
       font-family: var(--pixel-font);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -759,12 +758,141 @@
     }
 
     .dialog-quote-box {
-      background: #ffffff;
       padding: 12px 14px;
       font-family: var(--doc-font);
+      font-style: italic;
       font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       80s / 90s TEMPORARY OUTCOME SPLASH OVERLAY (CONGRATS VS. AUTOMATED)
+       ========================================================================== */
+    .outcome-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+
+    .outcome-backdrop.open {
+      display: flex;
+      animation: popIn90s 0.16s steps(3, end);
+    }
+
+    @keyframes popIn90s {
+      0% { transform: scale(0.88); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .outcome-window {
+      width: 100%;
+      max-width: 520px;
+      padding: 3px;
+      box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.75);
+    }
+
+    .outcome-titlebar {
+      color: #ffffff;
+      font-family: var(--pixel-font);
+      font-size: 0.74rem;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .outcome-titlebar.win-mode {
+      background: linear-gradient(90deg, #005a00 0%, #009900 100%);
+    }
+
+    .outcome-titlebar.lose-mode {
+      background: linear-gradient(90deg, #8b0000 0%, #cc0000 100%);
+    }
+
+    .outcome-body {
+      padding: 18px 20px;
+      background: var(--win-silver);
+      text-align: center;
+    }
+
+    .ascii-banner {
+      background: #000000;
+      font-family: var(--terminal-font);
+      font-size: 1.05rem;
+      line-height: 1.15;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .ascii-banner.win-text {
+      color: #4ec970;
+    }
+
+    .ascii-banner.lose-text {
+      color: #ff5555;
+    }
+
+    .outcome-headline {
+      font-family: var(--pixel-font);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
       color: #000000;
-      margin: 12px 0 16px;
+    }
+
+    .outcome-subcopy {
+      font-family: var(--doc-font);
+      font-size: 0.9rem;
+      color: #111111;
+      margin-bottom: 14px;
+    }
+
+    .splash-timer-wrap {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .splash-timer-label {
+      font-family: var(--pixel-font);
+      font-size: 0.64rem;
+      color: #000080;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .splash-progress-track {
+      width: 100%;
+      height: 16px;
+      background: #e0e0e0;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      padding: 2px;
+    }
+
+    .splash-progress-fill {
+      height: 100%;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #000080 0px,
+        #000080 9px,
+        transparent 9px,
+        transparent 11px
+      );
+      transition: width 0.1s linear;
     }
 
     .hidden {
@@ -1009,6 +1137,37 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       80s / 90s TEMPORARY OUTCOME SPLASH SCREEN (AUTO-CLOSES TO BENCHMARK)
+       ========================================================================= -->
+  <div id="outcome-splash" class="outcome-backdrop">
+    <div class="outcome-window bevel-outset">
+      <div id="outcome-titlebar" class="outcome-titlebar win-mode">
+        <span id="outcome-window-title">EVALUATION_VERDICT.EXE</span>
+        <span>[!]</span>
+      </div>
+      <div class="outcome-body">
+        <div id="outcome-ascii" class="ascii-banner win-text"></div>
+        <div id="outcome-headline" class="outcome-headline"></div>
+        <p id="outcome-subcopy" class="outcome-subcopy"></p>
+
+        <div class="splash-timer-wrap">
+          <div class="splash-timer-label">
+            <span>LOADING FULL BENCHMARK REPORT...</span>
+            <span id="splash-countdown-text">3.8s</span>
+          </div>
+          <div class="splash-progress-track">
+            <div id="splash-progress-fill" class="splash-progress-fill"></div>
+          </div>
+        </div>
+
+        <button class="retro-btn retro-btn-primary" onclick="dismissOutcomeSplash()">
+          [ VIEW FULL DATA REPORT NOW &gt;&gt; ]
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // APPLICANT CORPUS: 3 REAL HUMANS VS. 3 SYNTHETIC LLM SAMPLES
@@ -1107,6 +1266,9 @@
     let isTyping = false;
     let currentFullText = "";
 
+    // Temporary outcome splash screen timer state
+    let splashTimer = null;
+
     /**
      * Begins the shift from the briefing memo into the 6-file review queue.
      */
@@ -1121,46 +1283,45 @@
     }
 
     /**
-     * Loads candidate metadata, increments pre-scan telemetry, and starts live text streaming.
+     * Loads the current applicant dossier, updates telemetry, and types the text out.
      */
     function loadCandidate() {
-      try {
-        votedCurrent = false;
-        const c = candidates[currentIndex];
+      votedCurrent = false;
+      const c = candidates[currentIndex];
 
-        // Update pre-scan water and compute counters
-        totalWater += c.waterMl;
-        totalEnergy = +(totalEnergy + c.energyWh).toFixed(1);
-        document.getElementById("water-counter").textContent = `${totalWater} mL`;
-        document.getElementById("energy-counter").textContent = `${totalEnergy} Wh`;
+      // Update pre-scan water and compute telemetry
+      totalWater += c.waterMl;
+      totalEnergy = +(totalEnergy + c.energyWh).toFixed(1);
+      document.getElementById("water-counter").textContent = `${totalWater} mL`;
+      document.getElementById("energy-counter").textContent = `${totalEnergy.toFixed(1)} Wh`;
 
-        // Update dossier headers & TURING-SCAN box
-        document.getElementById("progress-label").textContent = `FILE 0${currentIndex + 1} OF 0${candidates.length}`;
-        document.getElementById("role-label").textContent = `POSITION: ${c.role}`;
-        document.getElementById("cand-name").textContent = c.id;
-        document.getElementById("ai-rationale").textContent = c.aiRationale;
-        document.getElementById("scan-receipt").textContent = `Pre-scan overhead: +${c.waterMl} mL cooling water | +${c.energyWh} Wh`;
+      // Populate metadata & TURING-SCAN panel
+      document.getElementById("progress-label").textContent = `FILE 0${currentIndex + 1} OF 0${candidates.length}`;
+      document.getElementById("role-label").textContent = `POSITION: ${c.role}`;
+      document.getElementById("cand-name").textContent = c.id;
+      document.getElementById("ai-rationale").textContent = c.aiRationale;
+      document.getElementById("scan-receipt").textContent = `Pre-scan overhead: +${c.waterMl} mL cooling water | +${c.energyWh.toFixed(1)} Wh`;
 
-        const badge = document.getElementById("ai-badge");
-        badge.textContent = c.aiConfidence;
-        badge.className = "retro-badge " + (c.aiPredictsAI ? "badge-ai" : "badge-human");
+      const badge = document.getElementById("ai-badge");
+      badge.textContent = c.aiConfidence;
+      badge.className = "retro-badge " + (c.aiPredictsAI ? "badge-ai" : "badge-human");
 
-        // Reset audit panel and show disabled decision buttons while text streams in
-        document.getElementById("decision-controls").style.display = "grid";
-        document.getElementById("audit-panel").classList.remove("visible");
-        document.getElementById("next-btn").textContent =
-          currentIndex === candidates.length - 1 ? "[ GENERATE FINAL DIAGNOSTIC REPORT >> ]" : "[ LOAD NEXT DOSSIER >> ]";
+      // Reset controls and hide post-verdict audit box
+      document.getElementById("decision-controls").style.display = "grid";
+      document.getElementById("audit-panel").classList.remove("visible");
+      document.getElementById("next-btn").textContent =
+        currentIndex === candidates.length - 1
+          ? "[ GENERATE FINAL DIAGNOSTIC REPORT >> ]"
+          : "[ LOAD NEXT DOSSIER >> ]";
 
-        startTypewriter(c.text);
-      } catch (err) {
-        console.error("Failed to load candidate:", err);
-      }
+      // Stream cover letter text character-by-character
+      startTypewriterStream(c.text);
     }
 
     /**
-     * Streams cover letter text character-by-character like a 1990s terminal transmission.
+     * Streams the cover letter text in real time like an 80s/90s modem transmission.
      */
-    function startTypewriter(fullText) {
+    function startTypewriterStream(fullText) {
       if (typingTimer) {
         clearInterval(typingTimer);
         typingTimer = null;
@@ -1171,21 +1332,22 @@
       let charIndex = 0;
 
       const textEl = document.getElementById("cand-text");
-      const statusEl = document.getElementById("tx-status");
+      const cursorEl = document.getElementById("typing-cursor");
+      const txStatus = document.getElementById("tx-status");
       const skipBtn = document.getElementById("skip-btn");
-      const approveBtn = document.getElementById("btn-approve");
-      const rejectBtn = document.getElementById("btn-reject");
+      const btnApprove = document.getElementById("btn-approve");
+      const btnReject = document.getElementById("btn-reject");
 
       textEl.textContent = "";
-      statusEl.textContent = "RECEIVING TRANSMISSION...";
-      statusEl.classList.remove("done");
+      cursorEl.style.display = "inline-block";
+      txStatus.textContent = "RECEIVING TRANSMISSION...";
+      txStatus.className = "tx-status";
       skipBtn.style.display = "inline-block";
-      approveBtn.disabled = true;
-      rejectBtn.disabled = true;
+      btnApprove.disabled = true;
+      btnReject.disabled = true;
 
-      // Stream 2 characters per 16ms tick (~125 chars/sec) for crisp, readable real-time typing
       typingTimer = setInterval(() => {
-        charIndex += 2;
+        charIndex += 3;
         if (charIndex >= currentFullText.length) {
           finishTypingImmediately();
         } else {
@@ -1195,7 +1357,7 @@
     }
 
     /**
-     * Instantly completes text streaming and unlocks the YES: HUMAN / PURGE: AI buttons.
+     * Completes the live typing stream immediately and unlocks the decision buttons.
      */
     function finishTypingImmediately() {
       if (typingTimer) {
@@ -1205,9 +1367,11 @@
       isTyping = false;
 
       document.getElementById("cand-text").textContent = currentFullText;
-      const statusEl = document.getElementById("tx-status");
-      statusEl.textContent = "TRANSMISSION COMPLETE";
-      statusEl.classList.add("done");
+      document.getElementById("typing-cursor").style.display = "none";
+
+      const txStatus = document.getElementById("tx-status");
+      txStatus.textContent = "TRANSMISSION COMPLETE";
+      txStatus.className = "tx-status done";
 
       document.getElementById("skip-btn").style.display = "none";
       document.getElementById("btn-approve").disabled = false;
@@ -1215,65 +1379,64 @@
     }
 
     /**
-     * Records user verdict, checks for false-positive human rejection, and displays audit notes.
+     * Records the user's ruling, triggers the false-positive appeal dialog if applicable,
+     * and reveals the ground-truth audit box.
      */
     function submitDecision(userJudgedAI) {
-      if (votedCurrent || isTyping) return;
+      if (votedCurrent) return;
+      if (isTyping) finishTypingImmediately();
       votedCurrent = true;
 
-      try {
-        const c = candidates[currentIndex];
-        const alignedWithAI = userJudgedAI === c.aiPredictsAI;
-        if (alignedWithAI) agreedWithAICount++;
+      const c = candidates[currentIndex];
+      const alignedWithAI = userJudgedAI === c.aiPredictsAI;
+      if (alignedWithAI) agreedWithAICount++;
 
-        const userWasRight = userJudgedAI === c.actualIsAI;
-        if (userWasRight) {
-          correctCount++;
-        }
-
-        // Trigger 90s System Error Alert if user rejects a real human as AI
-        const falsePositiveHuman = !c.actualIsAI && userJudgedAI;
-        if (falsePositiveHuman) {
-          falsePositivesHumansRejected++;
-          document.getElementById("appeal-quote").textContent = c.appeal;
-          document.getElementById("appeal-modal").classList.add("open");
-        }
-
-        document.getElementById("decision-controls").style.display = "none";
-        const auditPanel = document.getElementById("audit-panel");
-        const statusEl = document.getElementById("audit-status");
-        const truthEl = document.getElementById("audit-truth");
-        const alignEl = document.getElementById("audit-alignment");
-        const analysisEl = document.getElementById("audit-analysis");
-
-        statusEl.textContent = userWasRight
-          ? "[OK] AUDIT VERIFIED: YOUR JUDGMENT MATCHED GROUND TRUTH"
-          : "[ERR] AUDIT DISCREPANCY: MISCLASSIFICATION LOGGED";
-        statusEl.className = "audit-verdict-banner " + (userWasRight ? "verdict-ok" : "verdict-err");
-
-        truthEl.textContent = `GROUND TRUTH: ${c.actualIsAI ? "AI-GENERATED (LLM OUTPUT)" : "VERIFIED HUMAN AUTHOR"}`;
-
-        const aiVerdictText = c.aiPredictsAI ? "AI-Generated" : "Human";
-        alignEl.textContent = alignedWithAI
-          ? `CO-PILOT ALIGNMENT: Your verdict ALIGNED with TURING-SCAN™ (which predicted ${aiVerdictText}).`
-          : `CO-PILOT OVERRIDE: Your verdict OVERRODE TURING-SCAN™ (which predicted ${aiVerdictText}).`;
-
-        analysisEl.textContent = c.analysis;
-        auditPanel.classList.add("visible");
-      } catch (err) {
-        console.error("Failed to record decision:", err);
+      const userWasRight = userJudgedAI === c.actualIsAI;
+      if (userWasRight) {
+        correctCount++;
       }
+
+      // Show retro system alert modal if a real human was rejected as AI
+      const falsePositiveHuman = !c.actualIsAI && userJudgedAI;
+      if (falsePositiveHuman) {
+        falsePositivesHumansRejected++;
+        document.getElementById("appeal-quote").textContent = c.appeal;
+        document.getElementById("appeal-modal").classList.add("open");
+      }
+
+      document.getElementById("decision-controls").style.display = "none";
+
+      const auditPanel = document.getElementById("audit-panel");
+      const statusEl = document.getElementById("audit-status");
+      const truthEl = document.getElementById("audit-truth");
+      const alignEl = document.getElementById("audit-alignment");
+      const analysisEl = document.getElementById("audit-analysis");
+
+      statusEl.textContent = userWasRight
+        ? "✓ AUDIT VERIFIED: YOUR RULING MATCHED GROUND TRUTH"
+        : "✕ AUDIT DISCREPANCY: MISCLASSIFICATION LOGGED";
+      statusEl.className = "audit-verdict-banner " + (userWasRight ? "verdict-ok" : "verdict-err");
+
+      truthEl.textContent = `GROUND TRUTH: ${c.actualIsAI ? "AI-GENERATED (LLM OUTPUT)" : "VERIFIED HUMAN AUTHOR"}`;
+
+      const aiVerdictText = c.aiPredictsAI ? "AI-Generated" : "Human";
+      alignEl.textContent = alignedWithAI
+        ? `CO-PILOT COMPARISON: ALIGNED WITH TURING-SCAN™ (WHICH PREDICTED ${aiVerdictText.toUpperCase()}).`
+        : `CO-PILOT OVERRIDE: OVERRODE TURING-SCAN™ (WHICH PREDICTED ${aiVerdictText.toUpperCase()}).`;
+
+      analysisEl.textContent = c.analysis;
+      auditPanel.classList.add("visible");
     }
 
     /**
-     * Dismisses the false-positive appeal alert dialog.
+     * Dismisses the false-positive human appeal system alert modal.
      */
     function closeAppeal() {
       document.getElementById("appeal-modal").classList.remove("open");
     }
 
     /**
-     * Advances to the next dossier or renders the final benchmark screen.
+     * Advances to the next dossier or opens the final diagnostic summary.
      */
     function nextCandidate() {
       currentIndex++;
@@ -1285,7 +1448,8 @@
     }
 
     /**
-     * Displays final accuracy scores, segmented benchmark bars, and 2026 hiring data.
+     * Displays final accuracy scores, segmented benchmark bars, and 2026 hiring data,
+     * preceded by a temporary 80s/90s victory or failure splash popup.
      */
     function showSummary() {
       try {
@@ -1294,14 +1458,16 @@
 
         const userPct = Math.round((correctCount / candidates.length) * 1000) / 10;
         const aiPct = 33.3;
+        const managerPct = 33.5;
+        const beatBoth = userPct > managerPct;
 
         const leadEl = document.getElementById("verdict-lead");
-        if (userPct > aiPct) {
-          leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>—outperforming <strong>TURING-SCAN™ (33.3%)</strong> and keeping your seat. Here is how your results compare to real-world 2026 hiring data:`;
+        if (beatBoth) {
+          leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>—outperforming both <strong>TURING-SCAN™ (33.3%)</strong> and <strong>2026 Hiring Managers (33.5%)</strong> to keep your seat. Here is your full diagnostic breakdown:`;
         } else if (userPct === aiPct) {
-          leadEl.innerHTML = `Evaluation complete. You tied <strong>TURING-SCAN™ at 33.3%</strong>—matching both the automated screener and real-world 2026 recruiter averages:`;
+          leadEl.innerHTML = `Evaluation complete. You tied <strong>TURING-SCAN™ at 33.3%</strong> and fell just short of <strong>2026 Hiring Managers (33.5%)</strong>—triggering automatic replacement:`;
         } else {
-          leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>, falling behind <strong>TURING-SCAN™ (33.3%)</strong>. Even though the AI still misclassified 4 out of 6 humans and bots, management has automated your seat:`;
+          leadEl.innerHTML = `Evaluation complete. You scored <strong>${userPct}%</strong>, falling behind <strong>TURING-SCAN™ (33.3%)</strong> and <strong>2026 Hiring Managers (33.5%)</strong>. Even though the AI still misclassified 4 out of 6 dossiers, management has automated your seat:`;
         }
 
         document.getElementById("stat-accuracy").textContent = `${userPct}% (${correctCount} / ${candidates.length})`;
@@ -1311,10 +1477,84 @@
         document.getElementById("bar-user-label").textContent = `${userPct}% (${correctCount}/${candidates.length})`;
         const barFill = document.getElementById("bar-user-fill");
         barFill.style.width = `${userPct}%`;
-        barFill.style.color = userPct >= 50 ? "#008000" : "#c00000";
+        barFill.style.color = beatBoth ? "#008000" : "#c00000";
+
+        triggerOutcomeSplash(userPct, beatBoth);
       } catch (err) {
         console.error("Failed to render summary:", err);
       }
+    }
+
+    /**
+     * Launches a temporary 3.8-second retro congratulations or failure splash screen
+     * before automatically revealing the full benchmark page underneath.
+     */
+    function triggerOutcomeSplash(userPct, beatBoth) {
+      if (splashTimer) {
+        clearInterval(splashTimer);
+        splashTimer = null;
+      }
+
+      const splashEl = document.getElementById("outcome-splash");
+      const titleBar = document.getElementById("outcome-titlebar");
+      const winTitle = document.getElementById("outcome-window-title");
+      const asciiEl = document.getElementById("outcome-ascii");
+      const headlineEl = document.getElementById("outcome-headline");
+      const subcopyEl = document.getElementById("outcome-subcopy");
+      const fillEl = document.getElementById("splash-progress-fill");
+      const countdownEl = document.getElementById("splash-countdown-text");
+
+      if (beatBoth) {
+        titleBar.className = "outcome-titlebar win-mode";
+        winTitle.textContent = "CLEARANCE_GRANTED.EXE // 1994";
+        asciiEl.className = "ascii-banner win-text";
+        asciiEl.textContent =
+          "★ ★ ★  HUMAN JUDGMENT VERIFIED  ★ ★ ★\n" +
+          "======================================\n" +
+          "   [ STATUS: SEAT RETAINED - 100% ]   ";
+        headlineEl.textContent = "CONGRATULATIONS! YOU BEAT THE MACHINE.";
+        subcopyEl.innerHTML = `You scored <strong>${userPct}%</strong>—outperforming both <strong>TURING-SCAN™ (33.3%)</strong> and <strong>2026 Hiring Managers (33.5%)</strong>!`;
+      } else {
+        titleBar.className = "outcome-titlebar lose-mode";
+        winTitle.textContent = "FATAL_ERROR // SEAT_AUTOMATED.SYS";
+        asciiEl.className = "ascii-banner lose-text";
+        asciiEl.textContent =
+          "▓▓▓  CRITICAL AUDIT FAILURE  ▓▓▓\n" +
+          "==================================\n" +
+          " [ STATUS: REPLACED BY ALGORITHM ]";
+        headlineEl.textContent = "EVALUATION FAILED: SEAT AUTOMATED.";
+        subcopyEl.innerHTML = `You scored <strong>${userPct}%</strong>, failing to beat <strong>TURING-SCAN™ (33.3%)</strong> and <strong>2026 Hiring Managers (33.5%)</strong>. Your position has been reassigned to the co-pilot.`;
+      }
+
+      const durationMs = 3800;
+      const startTime = Date.now();
+      fillEl.style.width = "100%";
+      countdownEl.textContent = "3.8s";
+      splashEl.classList.add("open");
+
+      splashTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, durationMs - elapsed);
+        const pctLeft = (remaining / durationMs) * 100;
+
+        fillEl.style.width = `${pctLeft}%`;
+        countdownEl.textContent = `${(remaining / 1000).toFixed(1)}s`;
+
+        if (remaining <= 0) {
+          dismissOutcomeSplash();
+        }
+      }, 80);
+    }
+
+    /**
+     * Cleanly closes the temporary outcome splash screen to reveal the full benchmark page.
+     */
+    function dismissOutcomeSplash() {
+      if (splashTimer) {
+        clearInterval(splashTimer);
+        splashTimer = null;
+      }
+      document.getElementById("outcome-splash").classList.remove("open");
     }
 
     /**
@@ -1325,6 +1565,7 @@
         clearInterval(typingTimer);
         typingTimer = null;
       }
+      dismissOutcomeSplash();
       currentIndex = 0;
       correctCount = 0;
       agreedWithAICount = 0;
